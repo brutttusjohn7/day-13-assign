@@ -1,0 +1,48 @@
+1.driver.get()
+  >Used to open a URL	
+  >Accepts only URL	
+
+driver.navigate()
+ >Used to navigate between pages
+ >Can go back, forward, refresh, and open URL
+
+2.package assignmnt12;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+public interface Titlechck {
+	    public static void main(String[] args) {
+
+	        WebDriver driver = new ChromeDriver();
+	        driver.get("https://www.google.com");
+	        String expectedTitle = "Google";
+	        String actualTitle = driver.getTitle();
+
+	        if (actualTitle.equals(expectedTitle)) {
+	            System.out.println("PASS : Website landed successfully");
+	        } else {
+	            System.out.println("FAIL : Website not landed correctly");
+	        }
+	        driver.quit();
+	    }
+	}
+
+
+3. 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+  public class PageSourceCheck {
+    public static void main(String[] args) {
+      WebDriver driver = new ChromeDriver();
+
+        driver.get("https://www.demoblaze.com/");
+        String pageSource = driver.getPageSource();
+
+        if (pageSource.contains("Nexus 6")) {
+            System.out.println("PASS : Nexus 6 is present on the page");
+        } else {
+            System.out.println("FAIL : Nexus 6 is not present on the page");
+        }
+        driver.quit();
+    }
+}
+
